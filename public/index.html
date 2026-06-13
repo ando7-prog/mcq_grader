@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ AutoGrader Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <!-- Login Overlay -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <h2><i class="fas fa-chalkboard-teacher"></i> Teacher Login</h2>
+      <input type="text" id="username" placeholder="Username" class="email-input" style="width:100%; margin:10px 0">
+      <input type="password" id="password" placeholder="Password" class="email-input" style="width:100%; margin:10px 0">
+      <button id="loginBtn" class="btn btn-primary btn-block">Login</button>
+      
+    </div>
+  </div>
+
+  <!-- Main App (hidden until login) -->
+  <div id="app" style="display:none;">
+    <div class="container">
+      <header class="hero">
+        <h1><i class="fas fa-graduation-cap"></i> MCQ AutoGrader Pro</h1>
+        <p>Upload answer sheets → Auto-grade → Analytics + History + Student Portal</p>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm" style="position:absolute; top:20px; right:20px;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </header>
+
+      <div class="two-columns">
+        <!-- Left Panel: Answer Key Manager -->
+        <div class="card">
+          <div class="card-header"><h2><i class="fas fa-key"></i> Answer Keys</h2></div>
+          <div style="padding:0 1rem;">
+            <select id="keySelector" class="key-selector" style="width:100%"></select>
+            <button id="newKeyBtn" class="btn btn-outline btn-sm"><i class="fas fa-plus"></i> New Key</button>
+            <button id="deleteKeyBtn" class="btn btn-outline danger-outline btn-sm"><i class="fas fa-trash"></i> Delete Key</button>
+          </div>
+          <div id="questionsContainer" class="questions-list"></div>
+          <div class="key-actions">
+            <button id="addQuestionBtn" class="btn btn-outline"><i class="fas fa-plus-circle"></i> Add Question</button>
+            <button id="removeLastBtn" class="btn btn-outline danger-outline"><i class="fas fa-minus-circle"></i> Remove Last</button>
+            <button id="saveKeyBtn" class="btn btn-primary"><i class="fas fa-save"></i> Save Key</button>
+          </div>
+          <div class="sample-section"><button id="downloadSampleBtn" class="btn btn-secondary btn-sm"><i class="fas fa-file-csv"></i> Download Sample CSV</button></div>
+        </div>
+
+        <!-- Right Panel: Upload & Grade -->
+        <div class="card">
+          <div class="card-header"><h2><i class="fas fa-upload"></i> Grade New Submission</h2></div>
+          <div class="upload-area" id="uploadArea">
+            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+            <p>Drag & drop CSV here or click</p>
+            <input type="file" id="fileInput" accept=".csv" style="display:none;">
+            <button id="browseBtn" class="btn btn-secondary"><i class="fas fa-folder-open"></i> Choose File</button>
+            <span id="fileName"></span>
+          </div>
+          <button id="gradeBtn" class="btn btn-primary btn-block" disabled>Grade Submissions</button>
+          <div id="progressInfo" style="display:none;" class="progress-info"><div class="spinner"></div> Grading...</div>
+        </div>
+      </div>
+
+      <!-- Results & Analytics -->
+      <div id="resultsSection" style="display:none;">
+        <div class="card">
+          <div class="card-header"><h2><i class="fas fa-chart-line"></i> Statistics & Analytics</h2></div>
+          <div id="statsGrid" class="stats-grid"></div>
+          <div id="questionAnalytics" class="analytics-grid"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2><i class="fas fa-list-alt"></i> Student Results</h2>
+            <input type="text" id="studentSearch" placeholder="Search..." class="search-input">
+            <button id="exportPdfBtn" class="btn btn-secondary btn-sm"><i class="fas fa-file-pdf"></i> Export PDF</button>
+            <button id="exportCsvBtn" class="btn btn-secondary btn-sm"><i class="fas fa-download"></i> Export CSV</button>
+          </div>
+          <div class="table-wrapper"><table id="resultsTable"><thead><tr><th>ID</th><th>Name</th><th>Score</th><th>%</th><th>Feedback</th><th>Email</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+          <div id="pagination"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2><i class="fas fa-history"></i> Grading History</h2></div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for details -->
+  <div id="feedbackModal" class="modal"><div class="modal-content"><div class="modal-header"><h3>Detailed Feedback</h3><span class="close">&times;</span></div><div id="modalBody"></div></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
